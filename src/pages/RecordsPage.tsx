@@ -1,12 +1,16 @@
 import { Link } from 'react-router';
 import { mockRecords } from '../data/mockRecords';
+import { usePinned } from '../context/usePinned';
+import { ServiceItemCard } from '../components/ServiceItemCard';
 
 export function RecordsPage() {
+  const { pinnedIds, addPinned } = usePinned();
+
   return (
     <div className="container">
       <h1>Журнал обслуживания</h1>
       <p className="subtitle">
-        Полный список всех операций по автомобилю с переходом к деталям и добавлению новой записи.
+        Полный список операций. Выберите важные записи для быстрого контроля.
       </p>
 
       <div style={{ margin: '16px 0' }}>
@@ -17,13 +21,12 @@ export function RecordsPage() {
 
       <div className="cards-list">
         {mockRecords.map((item) => (
-          <article key={item.id} className="record-card">
-            <h3>{item.title}</h3>
-            <p className="desc">{item.description}</p>
-            <Link to={`/records/${item.id}`} className="text-link">
-              Открыть карточку операции →
-            </Link>
-          </article>
+          <ServiceItemCard
+            key={item.id}
+            record={item}
+            isPinned={pinnedIds.includes(item.id)}
+            onPin={addPinned}
+          />
         ))}
       </div>
     </div>
