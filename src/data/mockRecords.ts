@@ -74,3 +74,11 @@ export const mockRecords: ServiceRecord[] = [
     isWarranty: false,
   },
 ];
+
+export function fetchRecordsMock(): Promise<ServiceRecord[]> {
+  return new Promise((resolve) => {
+    window.setTimeout(() => {
+      resolve(mockRecords.map((item) => ({ ...item })));
+    }, 700);
+  });
+}
