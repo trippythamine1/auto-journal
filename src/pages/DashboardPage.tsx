@@ -3,7 +3,7 @@ import { CURRENT_MILEAGE, fetchRecordsMock } from '../data/mockRecords';
 import { getRecordStatus, type ServiceRecord } from '../types/service';
 import { PageHeader } from '../components/PageHeader';
 import { DashboardStats } from '../components/DashboardStats';
-import { RecordsList, getRecordStatus } from '../components/RecordsList';
+import { RecordsList, } from '../components/RecordsList';
 
 export function DashboardPage() {
   const [records, setRecords] = useState<ServiceRecord[]>([]);
