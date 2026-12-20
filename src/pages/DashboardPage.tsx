@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CURRENT_MILEAGE, fetchRecordsMock } from '../data/mockRecords';
-import type { ServiceRecord } from '../types/service';
+import { getRecordStatus, type ServiceRecord } from '../types/service';
 import { PageHeader } from '../components/PageHeader';
 import { DashboardStats } from '../components/DashboardStats';
 import { RecordsList, getRecordStatus } from '../components/RecordsList';
